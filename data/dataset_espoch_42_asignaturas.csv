@@ -1,0 +1,43 @@
+id,name,professor,semester,room,student_groups
+SW101,Lógica de Programación,"Lcda. Miriam Ávila, Mg.",PAO 1,Aula 201,SW-1A
+SW102,Álgebra Lineal,Ing. Bladimir Urgilés,PAO 1,Aula 202,SW-1A
+SW103,Cálculo Diferencial,Dr. Jorge Menéndez,PAO 1,Aula 203,SW-1A
+SW104,Fundamentos de Ingeniería de Software,Ing. Marco Santillán,PAO 1,Aula 204,SW-1A
+SW105,Comunicación Académica,Dra. Patricia Moreno,PAO 1,Aula 205,SW-1A
+SW201,Programación Orientada a Objetos,Ing. Carlos Pérez,PAO 2,Lab Cómputo 1,SW-2A
+SW202,Cálculo Integral,Dr. Jorge Menéndez,PAO 2,Aula 202,SW-2A
+SW203,Estadística Aplicada,Ing. Elena Torres,PAO 2,Aula 301,SW-2A
+SW204,Arquitectura de Computadores,Ing. Roberto Vallejo,PAO 2,Lab Redes 1,SW-2A
+SW205,Física para Computación,Ing. Luis Andrade,PAO 2,Aula 203,SW-2A
+SW301,Matemática Discreta I,"Lcda. Miriam Ávila, Mg.",PAO 3,Aula 301,SW-3A
+SW302,Estructura de Datos,Ing. Carlos Pérez,PAO 3,Lab Cómputo 1,SW-3A
+SW303,Bases de Datos I,Ing. Elena Torres,PAO 3,Lab Cómputo 2,SW-3A
+SW304,Sistemas Operativos,Ing. Roberto Vallejo,PAO 3,Lab Redes 1,SW-3A
+SW305,Ingeniería de Requisitos,Ing. Marco Santillán,PAO 3,Aula 302,SW-3A
+SW306,Metodología de la Investigación,Dra. Patricia Moreno,PAO 3,Aula 205,SW-3A
+SW401,Análisis y Diseño de Algoritmos,Ing. Bladimir Urgilés,PAO 4,Lab Cómputo 3,SW-4A
+SW402,Bases de Datos II,Ing. Elena Torres,PAO 4,Lab Cómputo 2,SW-4A
+SW403,Redes de Computadores,Ing. Roberto Vallejo,PAO 4,Lab Redes 1,SW-4A
+SW404,Diseño y Arquitectura de Software,Ing. Sofía Paredes,PAO 4,Aula 303,SW-4A
+SW405,Métodos Numéricos,Ing. Luis Andrade,PAO 4,Aula 204,SW-4A
+SW501,Desarrollo Web Full Stack,Ing. Sofía Paredes,PAO 5,Lab Cómputo 3,SW-5A
+SW502,Teoría de Autómatas y Compiladores,"Lcda. Miriam Ávila, Mg.",PAO 5,Aula 302,SW-5A
+SW503,Calidad y Pruebas de Software,Ing. Marco Santillán,PAO 5,Lab Cómputo 4,SW-5A
+SW504,Interacción Humano-Computador,Ing. Gabriela Chávez,PAO 5,Lab Multimedia,SW-5A
+SW505,Sistemas Distribuidos,Ing. Fernando Salazar,PAO 5,Lab Redes 2,SW-5A
+SW506,Investigación Operativa,Ing. Bladimir Urgilés,PAO 5,Aula 304,SW-5A
+SW601,Inteligencia Artificial,Dr. Andrés Villacreses,PAO 6,Lab IA,SW-6A
+SW602,Seguridad de Software y Criptografía,Ing. Fernando Salazar,PAO 6,Lab Redes 2,SW-6A
+SW603,Aplicaciones Móviles,Ing. Gabriela Chávez,PAO 6,Lab Multimedia,SW-6A
+SW604,DevOps e Integración Continua,Ing. Carlos Pérez,PAO 6,Lab Cómputo 4,SW-6A
+SW605,Gestión de Proyectos de Software,Ing. Sofía Paredes,PAO 6,Aula 303,SW-6A
+SW701,Aprendizaje Automático,Dr. Andrés Villacreses,PAO 7,Lab IA,SW-7A
+SW702,Computación en la Nube,Ing. Fernando Salazar,PAO 7,Lab Cómputo 4,SW-7A
+SW703,Auditoría y Normativa Informática,Dra. Patricia Moreno,PAO 7,Aula 304,SW-7A
+SW704,Arquitectura de Microservicios,Ing. Gabriela Chávez,PAO 7,Lab Cómputo 3,SW-7A
+SW705,Taller de Titulación I,Dr. Jorge Menéndez,PAO 7,Aula 305,SW-7A
+SW801,Ética Profesional en Software,Dra. Patricia Moreno,PAO 8,Aula 305,SW-8A
+SW802,Minería de Datos,Dr. Andrés Villacreses,PAO 8,Lab IA,SW-8A
+SW803,Ciberseguridad Aplicada,Ing. Roberto Vallejo,PAO 8,Lab Redes 2,SW-8A
+SW804,Emprendimiento Tecnológico,Ing. Marco Santillán,PAO 8,Aula 304,SW-8A
+SW805,Taller de Titulación II,Ing. Luis Andrade,PAO 8,Aula 201,SW-8A
