@@ -1,0 +1,425 @@
+{
+  "description": "Malla Curricular de Ingeniería de Software FIE-ESPOCH (42 asignaturas, PAO 1 a PAO 8)",
+  "courses": [
+    {
+      "id": "SW101",
+      "name": "Lógica de Programación",
+      "professor": "Lcda. Miriam Ávila, Mg.",
+      "semester": "PAO 1",
+      "room": "Aula 201",
+      "student_groups": [
+        "SW-1A"
+      ]
+    },
+    {
+      "id": "SW102",
+      "name": "Álgebra Lineal",
+      "professor": "Ing. Bladimir Urgilés",
+      "semester": "PAO 1",
+      "room": "Aula 202",
+      "student_groups": [
+        "SW-1A"
+      ]
+    },
+    {
+      "id": "SW103",
+      "name": "Cálculo Diferencial",
+      "professor": "Dr. Jorge Menéndez",
+      "semester": "PAO 1",
+      "room": "Aula 203",
+      "student_groups": [
+        "SW-1A"
+      ]
+    },
+    {
+      "id": "SW104",
+      "name": "Fundamentos de Ingeniería de Software",
+      "professor": "Ing. Marco Santillán",
+      "semester": "PAO 1",
+      "room": "Aula 204",
+      "student_groups": [
+        "SW-1A"
+      ]
+    },
+    {
+      "id": "SW105",
+      "name": "Comunicación Académica",
+      "professor": "Dra. Patricia Moreno",
+      "semester": "PAO 1",
+      "room": "Aula 205",
+      "student_groups": [
+        "SW-1A"
+      ]
+    },
+    {
+      "id": "SW201",
+      "name": "Programación Orientada a Objetos",
+      "professor": "Ing. Carlos Pérez",
+      "semester": "PAO 2",
+      "room": "Lab Cómputo 1",
+      "student_groups": [
+        "SW-2A"
+      ]
+    },
+    {
+      "id": "SW202",
+      "name": "Cálculo Integral",
+      "professor": "Dr. Jorge Menéndez",
+      "semester": "PAO 2",
+      "room": "Aula 202",
+      "student_groups": [
+        "SW-2A"
+      ]
+    },
+    {
+      "id": "SW203",
+      "name": "Estadística Aplicada",
+      "professor": "Ing. Elena Torres",
+      "semester": "PAO 2",
+      "room": "Aula 301",
+      "student_groups": [
+        "SW-2A"
+      ]
+    },
+    {
+      "id": "SW204",
+      "name": "Arquitectura de Computadores",
+      "professor": "Ing. Roberto Vallejo",
+      "semester": "PAO 2",
+      "room": "Lab Redes 1",
+      "student_groups": [
+        "SW-2A"
+      ]
+    },
+    {
+      "id": "SW205",
+      "name": "Física para Computación",
+      "professor": "Ing. Luis Andrade",
+      "semester": "PAO 2",
+      "room": "Aula 203",
+      "student_groups": [
+        "SW-2A"
+      ]
+    },
+    {
+      "id": "SW301",
+      "name": "Matemática Discreta I",
+      "professor": "Lcda. Miriam Ávila, Mg.",
+      "semester": "PAO 3",
+      "room": "Aula 301",
+      "student_groups": [
+        "SW-3A"
+      ]
+    },
+    {
+      "id": "SW302",
+      "name": "Estructura de Datos",
+      "professor": "Ing. Carlos Pérez",
+      "semester": "PAO 3",
+      "room": "Lab Cómputo 1",
+      "student_groups": [
+        "SW-3A"
+      ]
+    },
+    {
+      "id": "SW303",
+      "name": "Bases de Datos I",
+      "professor": "Ing. Elena Torres",
+      "semester": "PAO 3",
+      "room": "Lab Cómputo 2",
+      "student_groups": [
+        "SW-3A"
+      ]
+    },
+    {
+      "id": "SW304",
+      "name": "Sistemas Operativos",
+      "professor": "Ing. Roberto Vallejo",
+      "semester": "PAO 3",
+      "room": "Lab Redes 1",
+      "student_groups": [
+        "SW-3A"
+      ]
+    },
+    {
+      "id": "SW305",
+      "name": "Ingeniería de Requisitos",
+      "professor": "Ing. Marco Santillán",
+      "semester": "PAO 3",
+      "room": "Aula 302",
+      "student_groups": [
+        "SW-3A"
+      ]
+    },
+    {
+      "id": "SW306",
+      "name": "Metodología de la Investigación",
+      "professor": "Dra. Patricia Moreno",
+      "semester": "PAO 3",
+      "room": "Aula 205",
+      "student_groups": [
+        "SW-3A"
+      ]
+    },
+    {
+      "id": "SW401",
+      "name": "Análisis y Diseño de Algoritmos",
+      "professor": "Ing. Bladimir Urgilés",
+      "semester": "PAO 4",
+      "room": "Lab Cómputo 3",
+      "student_groups": [
+        "SW-4A"
+      ]
+    },
+    {
+      "id": "SW402",
+      "name": "Bases de Datos II",
+      "professor": "Ing. Elena Torres",
+      "semester": "PAO 4",
+      "room": "Lab Cómputo 2",
+      "student_groups": [
+        "SW-4A"
+      ]
+    },
+    {
+      "id": "SW403",
+      "name": "Redes de Computadores",
+      "professor": "Ing. Roberto Vallejo",
+      "semester": "PAO 4",
+      "room": "Lab Redes 1",
+      "student_groups": [
+        "SW-4A"
+      ]
+    },
+    {
+      "id": "SW404",
+      "name": "Diseño y Arquitectura de Software",
+      "professor": "Ing. Sofía Paredes",
+      "semester": "PAO 4",
+      "room": "Aula 303",
+      "student_groups": [
+        "SW-4A"
+      ]
+    },
+    {
+      "id": "SW405",
+      "name": "Métodos Numéricos",
+      "professor": "Ing. Luis Andrade",
+      "semester": "PAO 4",
+      "room": "Aula 204",
+      "student_groups": [
+        "SW-4A"
+      ]
+    },
+    {
+      "id": "SW501",
+      "name": "Desarrollo Web Full Stack",
+      "professor": "Ing. Sofía Paredes",
+      "semester": "PAO 5",
+      "room": "Lab Cómputo 3",
+      "student_groups": [
+        "SW-5A"
+      ]
+    },
+    {
+      "id": "SW502",
+      "name": "Teoría de Autómatas y Compiladores",
+      "professor": "Lcda. Miriam Ávila, Mg.",
+      "semester": "PAO 5",
+      "room": "Aula 302",
+      "student_groups": [
+        "SW-5A"
+      ]
+    },
+    {
+      "id": "SW503",
+      "name": "Calidad y Pruebas de Software",
+      "professor": "Ing. Marco Santillán",
+      "semester": "PAO 5",
+      "room": "Lab Cómputo 4",
+      "student_groups": [
+        "SW-5A"
+      ]
+    },
+    {
+      "id": "SW504",
+      "name": "Interacción Humano-Computador",
+      "professor": "Ing. Gabriela Chávez",
+      "semester": "PAO 5",
+      "room": "Lab Multimedia",
+      "student_groups": [
+        "SW-5A"
+      ]
+    },
+    {
+      "id": "SW505",
+      "name": "Sistemas Distribuidos",
+      "professor": "Ing. Fernando Salazar",
+      "semester": "PAO 5",
+      "room": "Lab Redes 2",
+      "student_groups": [
+        "SW-5A"
+      ]
+    },
+    {
+      "id": "SW506",
+      "name": "Investigación Operativa",
+      "professor": "Ing. Bladimir Urgilés",
+      "semester": "PAO 5",
+      "room": "Aula 304",
+      "student_groups": [
+        "SW-5A"
+      ]
+    },
+    {
+      "id": "SW601",
+      "name": "Inteligencia Artificial",
+      "professor": "Dr. Andrés Villacreses",
+      "semester": "PAO 6",
+      "room": "Lab IA",
+      "student_groups": [
+        "SW-6A"
+      ]
+    },
+    {
+      "id": "SW602",
+      "name": "Seguridad de Software y Criptografía",
+      "professor": "Ing. Fernando Salazar",
+      "semester": "PAO 6",
+      "room": "Lab Redes 2",
+      "student_groups": [
+        "SW-6A"
+      ]
+    },
+    {
+      "id": "SW603",
+      "name": "Aplicaciones Móviles",
+      "professor": "Ing. Gabriela Chávez",
+      "semester": "PAO 6",
+      "room": "Lab Multimedia",
+      "student_groups": [
+        "SW-6A"
+      ]
+    },
+    {
+      "id": "SW604",
+      "name": "DevOps e Integración Continua",
+      "professor": "Ing. Carlos Pérez",
+      "semester": "PAO 6",
+      "room": "Lab Cómputo 4",
+      "student_groups": [
+        "SW-6A"
+      ]
+    },
+    {
+      "id": "SW605",
+      "name": "Gestión de Proyectos de Software",
+      "professor": "Ing. Sofía Paredes",
+      "semester": "PAO 6",
+      "room": "Aula 303",
+      "student_groups": [
+        "SW-6A"
+      ]
+    },
+    {
+      "id": "SW701",
+      "name": "Aprendizaje Automático",
+      "professor": "Dr. Andrés Villacreses",
+      "semester": "PAO 7",
+      "room": "Lab IA",
+      "student_groups": [
+        "SW-7A"
+      ]
+    },
+    {
+      "id": "SW702",
+      "name": "Computación en la Nube",
+      "professor": "Ing. Fernando Salazar",
+      "semester": "PAO 7",
+      "room": "Lab Cómputo 4",
+      "student_groups": [
+        "SW-7A"
+      ]
+    },
+    {
+      "id": "SW703",
+      "name": "Auditoría y Normativa Informática",
+      "professor": "Dra. Patricia Moreno",
+      "semester": "PAO 7",
+      "room": "Aula 304",
+      "student_groups": [
+        "SW-7A"
+      ]
+    },
+    {
+      "id": "SW704",
+      "name": "Arquitectura de Microservicios",
+      "professor": "Ing. Gabriela Chávez",
+      "semester": "PAO 7",
+      "room": "Lab Cómputo 3",
+      "student_groups": [
+        "SW-7A"
+      ]
+    },
+    {
+      "id": "SW705",
+      "name": "Taller de Titulación I",
+      "professor": "Dr. Jorge Menéndez",
+      "semester": "PAO 7",
+      "room": "Aula 305",
+      "student_groups": [
+        "SW-7A"
+      ]
+    },
+    {
+      "id": "SW801",
+      "name": "Ética Profesional en Software",
+      "professor": "Dra. Patricia Moreno",
+      "semester": "PAO 8",
+      "room": "Aula 305",
+      "student_groups": [
+        "SW-8A"
+      ]
+    },
+    {
+      "id": "SW802",
+      "name": "Minería de Datos",
+      "professor": "Dr. Andrés Villacreses",
+      "semester": "PAO 8",
+      "room": "Lab IA",
+      "student_groups": [
+        "SW-8A"
+      ]
+    },
+    {
+      "id": "SW803",
+      "name": "Ciberseguridad Aplicada",
+      "professor": "Ing. Roberto Vallejo",
+      "semester": "PAO 8",
+      "room": "Lab Redes 2",
+      "student_groups": [
+        "SW-8A"
+      ]
+    },
+    {
+      "id": "SW804",
+      "name": "Emprendimiento Tecnológico",
+      "professor": "Ing. Marco Santillán",
+      "semester": "PAO 8",
+      "room": "Aula 304",
+      "student_groups": [
+        "SW-8A"
+      ]
+    },
+    {
+      "id": "SW805",
+      "name": "Taller de Titulación II",
+      "professor": "Ing. Luis Andrade",
+      "semester": "PAO 8",
+      "room": "Aula 201",
+      "student_groups": [
+        "SW-8A"
+      ]
+    }
+  ]
+}
