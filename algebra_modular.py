@@ -251,3 +251,86 @@ class CyclicSlotGroupZk:
 
 
 # =============================================================================
+# SELLO DE INTEGRIDAD MODULAR DEL GRAFO Y DEL HORARIO EN Z_m
+# =============================================================================
+
+
+@dataclass(frozen=True)
+class ModularIntegrityCertificate:
+    """Certificado aritmético-modular del grafo de conflictos y su horario coloreado."""
+
+    base: int
+    modulus: int
+    gcd_base_modulus: int
+    base_inverse_mod: int
+    adjacency_hash: int
+    schedule_hash: int
+    combined_signature_hex: str
+
+    def to_dict(self) -> dict:
+        return {
+            "base": self.base,
+            "modulus": self.modulus,
+            "gcd_base_modulus": self.gcd_base_modulus,
+            "base_inverse_mod": self.base_inverse_mod,
+            "adjacency_hash": self.adjacency_hash,
+            "schedule_hash": self.schedule_hash,
+            "combined_signature_hex": self.combined_signature_hex,
+        }
+
+
+def compute_modular_integrity_certificate(
+    graph: ConflictGraph,
+    result: ColoringResult,
+    base: int = 131,
+    modulus: int = 1_000_000_007,
+) -> ModularIntegrityCertificate:
+    """
+    Calcula un certificado de integridad en Z_{modulus} sobre la matriz de adyacencia A_G
+    y el vector de asignación de franjas c(v_i), verificando coprimalidad gcd(base, modulus) = 1.
+
+    Fórmula polinomial:
+        H(S) = ( sum_{i=0}^{|S|-1} (s_i + 1) * base^i ) mod modulus
+    evaluada con exponenciación modular rápida `modular_pow` implementada desde cero.
+    """
+    if modulus <= 1:
+        raise ValueError("El módulo debe ser mayor que 1.")
+
+    g = euclidean_gcd(base, modulus)
+    if g != 1:
+        raise ValueError(
+            f"La base ({base}) y el módulo ({modulus}) deben ser coprimos; se obtuvo gcd={g}."
+        )
+
+    base_inv = modular_inverse(base, modulus)
+
+    # 1. Hash polinomial sobre la triangular superior de la matriz de adyacencia A_G
+    matrix = graph.adjacency_matrix()
+    n = len(matrix)
+    adj_acc = 0
+    rolling_pow = modular_pow(base, 0, modulus)  # Caso base base^0 mod m = 1
+    for i in range(n):
+        row_i = matrix[i]
+        for j in range(i + 1, n):
+            adj_acc = (adj_acc + (row_i[j] + 1) * rolling_pow) % modulus
+            rolling_pow = (rolling_pow * base) % modulus
+
+    # 2. Hash polinomial sobre la secuencia canónica de colores asignados (c(v_1), ..., c(v_n))
+    sched_acc = 0
+    for idx, v_id in enumerate(graph.vertices):
+        color_val = result.assignment.get(v_id, 0)
+        term = ((color_val + 1) * modular_pow(base, idx, modulus)) % modulus
+        sched_acc = (sched_acc + term) % modulus
+
+    combined = ((adj_acc * modular_pow(base, n + 1, modulus)) + sched_acc) % modulus
+    signature_hex = f"Z{modulus}-0x{combined:08X}"
+
+    return ModularIntegrityCertificate(
+        base=base,
+        modulus=modulus,
+        gcd_base_modulus=g,
+        base_inverse_mod=base_inv,
+        adjacency_hash=adj_acc,
+        schedule_hash=sched_acc,
+        combined_signature_hex=signature_hex,
+    )
