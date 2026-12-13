@@ -207,20 +207,3 @@ class ConflictGraph:
             graph.add_vertex(course)
         graph.build_conflicts_from_predicates()
         return graph
-
-    def to_dict(self) -> dict:
-        """Serializa el grafo completo con sus invariantes matemáticos."""
-        max_clique = self.find_maximum_clique()
-        return {
-            "num_vertices": self.num_vertices,
-            "num_edges": self.num_edges,
-            "max_degree": self.max_degree(),
-            "clique_number_lower_bound": len(max_clique),
-            "maximum_clique": max_clique,
-            "upper_bound_delta_plus_one": self.max_degree() + (1 if self.num_vertices > 0 else 0),
-            "vertices": [self._vertices[v_id].to_dict() for v_id in self._vertex_order],
-            "degrees": self.degree_sequence(),
-            "edges": [c.to_dict() for c in self.get_all_conflicts()],
-            "adjacency_matrix": self.adjacency_matrix(),
-            "vertex_order": self._vertex_order,
-        }
