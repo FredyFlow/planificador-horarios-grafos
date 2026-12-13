@@ -13,10 +13,7 @@
 > **Estado Actual / Current Status:** Fase 3 — Investigación Formativa (Prototipo Preliminar)
 
 ---
-```
-git add README.md
-git commit -m "docs(readme): mejorar descripción del proyecto"
-```
+
 
 ## 🇪🇸 Versión en Español
 
