@@ -69,7 +69,10 @@ planificador-horarios-grafos/
 
 ### 3. Instrucciones de Instalación y Ejecución
 
-1. **Clonar el repositorio y crear el entorno virtual:**
+3.1. **Clonar el repositorio y crear el entorno virtual:**
+   
+   Este primer paso permite obtener una copia local del proyecto desde GitHub y preparar un entorno virtual independiente, en el que se ejecutarán las herramientas y configuraciones necesarias
+   para su funcionamiento.
    ```bash
    git clone https://github.com/FredyFlow/planificador-horarios-grafos.git
    cd planificador-horarios-grafos
@@ -80,12 +83,18 @@ planificador-horarios-grafos/
    source .venv/bin/activate
    ```
 
-2. **Instalar las dependencias:**
+3.2. **Instalar las dependencias:**
+
+   Una vez activado el entorno virtual, se deben instalar las bibliotecas y los paquetes requeridos por el proyecto. Estos componentes permiten disponer de las herramientas necesarias para
+   ejecutar correctamente sus funcionalidades.
    ```bash
    pip install -r requirements.txt
    ```
 
-3. **Ejecutar el servidor preliminar (Fase 3):**
+3.3. **Ejecutar el servidor preliminar (Fase 3):**
+
+   Con el entorno configurado y las dependencias instaladas, se procede a iniciar el servidor mediante Uvicorn. Este permite ejecutar localmente la API y comprobar el funcionamiento inicial de
+   los componentes desarrollados.
    ```bash
    uvicorn src.api.app:app --reload --port 8000
    ```
