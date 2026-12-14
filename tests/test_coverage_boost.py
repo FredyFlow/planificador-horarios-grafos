@@ -34,7 +34,6 @@ class FakeGraph:
         return [[int(v in self.adj[u]) for v in self.vertices]
                 for u in self.vertices]
 
-
 def assert_proper(graph, result):
     assert set(result.assignment) == set(graph.vertices)
     for u in graph.vertices:
