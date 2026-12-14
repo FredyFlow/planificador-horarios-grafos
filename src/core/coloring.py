@@ -24,6 +24,18 @@ class ColoringStep:
     neighbor_colors: List[int]
     explanation: str
 
+    def to_dict(self) -> Dict[str, object]:
+        """Convierte el paso de coloración en un diccionario."""
+        return {
+            "step_number": self.step_number,
+            "vertex_id": self.vertex_id,
+            "assigned_color": self.assigned_color,
+            "vertex_degree": self.vertex_degree,
+            "saturation_degree": self.saturation_degree,
+            "neighbor_colors": list(self.neighbor_colors),
+            "explanation": self.explanation,
+        }
+
 
 @dataclass
 class ColoringResult:
@@ -35,6 +47,21 @@ class ColoringResult:
     num_colors: int
     steps: List[ColoringStep] = field(default_factory=list)
     initial_vertex_order: List[str] = field(default_factory=list)
+
+    def to_dict(self) -> Dict[str, object]:
+        """Convierte el resultado de coloración en un diccionario."""
+        return {
+            "algorithm_name": self.algorithm_name,
+            "assignment": dict(self.assignment),
+            "color_classes": {
+                color: list(vertices)
+                for color, vertices in self.color_classes.items()
+            },
+            "num_colors": self.num_colors,
+            "steps": [step.to_dict() for step in self.steps],
+            "initial_vertex_order": list(self.initial_vertex_order),
+        }
+
 
 
 class WelshPowellColoring:
