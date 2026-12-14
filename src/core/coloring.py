@@ -134,6 +134,10 @@ class WelshPowellColoring:
 
 class DSaturColoring:
 
+    """
+    Esqueleto para el Algoritmo DSatur (Degree of Saturation - Brélaz, 1979).
+    """
+
     @staticmethod
     def _initialize_neighbor_colors(
         graph: ConflictGraph,
@@ -146,11 +150,6 @@ class DSaturColoring:
             vertex_id: set()
             for vertex_id in graph.vertices
         }
-
-    
-    """
-    Esqueleto para el Algoritmo DSatur (Degree of Saturation - Brélaz, 1979).
-    """
 
     @staticmethod
     def solve(graph: ConflictGraph) -> ColoringResult:
