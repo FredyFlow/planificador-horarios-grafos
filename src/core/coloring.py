@@ -137,7 +137,6 @@ class DSaturColoring:
     """
     Esqueleto para el Algoritmo DSatur (Degree of Saturation - Brélaz, 1979).
     """
-
     @staticmethod
     def _initialize_neighbor_colors(
         graph: ConflictGraph,
