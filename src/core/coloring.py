@@ -1,12 +1,4 @@
 
-"""
-Avance de Implementación: Algoritmos de Coloración de Grafos.
-
-Este módulo implementa los algoritmos voraces de Welsh-Powell
-y DSatur de Brélaz para resolver el problema de coloración
-propia de grafos aplicado a la planificación académica.
-"""
-
 from dataclasses import dataclass, field
 from typing import Dict, List
 from .graph import ConflictGraph
@@ -14,8 +6,6 @@ from .graph import ConflictGraph
 
 @dataclass
 class ColoringStep:
-    """Representa un paso en la traza de ejecución del algoritmo."""
-
     step_number: int
     vertex_id: str
     assigned_color: int
@@ -23,9 +13,9 @@ class ColoringStep:
     saturation_degree: int
     neighbor_colors: List[int]
     explanation: str
+    selection_criteria: List[str] = field(default_factory=list)
 
     def to_dict(self) -> Dict[str, object]:
-        """Convierte el paso de coloración en un diccionario."""
         return {
             "step_number": self.step_number,
             "vertex_id": self.vertex_id,
@@ -34,13 +24,12 @@ class ColoringStep:
             "saturation_degree": self.saturation_degree,
             "neighbor_colors": list(self.neighbor_colors),
             "explanation": self.explanation,
+            "selection_criteria": list(self.selection_criteria),
         }
 
 
 @dataclass
 class ColoringResult:
-    """Resultado de la ejecución de un algoritmo de coloración."""
-
     algorithm_name: str
     assignment: Dict[str, int]
     color_classes: Dict[int, List[str]]
@@ -49,7 +38,6 @@ class ColoringResult:
     initial_vertex_order: List[str] = field(default_factory=list)
 
     def to_dict(self) -> Dict[str, object]:
-        """Convierte el resultado de coloración en un diccionario."""
         return {
             "algorithm_name": self.algorithm_name,
             "assignment": dict(self.assignment),
@@ -64,10 +52,6 @@ class ColoringResult:
 
 
 class WelshPowellColoring:
-    """
-    Algoritmo de Welsh-Powell (1967) por orden decreciente de grado.
-    Complejidad temporal: O(|V|^2).
-    """
 
     @staticmethod
     def solve(graph: ConflictGraph) -> ColoringResult:
@@ -154,20 +138,11 @@ class WelshPowellColoring:
 
 
 class DSaturColoring:
-    """
-    Algoritmo DSatur (Degree of Saturation - Brélaz, 1979).
-
-    Selecciona dinámicamente el vértice con mayor grado de saturación.
-    En caso de empate, utiliza el grado estático del vértice.
-    """
 
     @staticmethod
     def _initialize_neighbor_colors(
         graph: ConflictGraph,
     ) -> Dict[str, set[int]]:
-        """
-        Inicializa un conjunto de colores vecinos para cada vértice.
-        """
         return {
             vertex_id: set()
             for vertex_id in graph.vertices
@@ -175,31 +150,23 @@ class DSaturColoring:
 
     @staticmethod
     def solve(graph: ConflictGraph) -> ColoringResult:
-        """
-        Ejecuta el algoritmo DSatur mediante selección dinámica
-        por grado de saturación y desempate por grado estático.
-        """
 
         vertices = graph.vertices
 
         if not vertices:
             return ColoringResult("DSatur", {}, {}, 0)
 
-        # Obtener los grados estáticos de los vértices.
         degrees = graph.degree_sequence()
 
-        # Registrar el orden original para desempates deterministas.
         order_index = {
             vertex_id: index
             for index, vertex_id in enumerate(vertices)
         }
 
-        # Inicializar los conjuntos dinámicos de colores vecinos.
         neighbor_colors = (
             DSaturColoring._initialize_neighbor_colors(graph)
         )
 
-        # Conjunto de vértices que todavía no tienen color.
         uncolored = set(vertices)
 
         assignment: Dict[str, int] = {}
@@ -209,16 +176,13 @@ class DSaturColoring:
 
         step_counter = 0
 
-        # Repetir hasta colorear todos los vértices.
         while uncolored:
 
-            # Calcular el máximo grado de saturación actual.
             max_saturation = max(
                 len(neighbor_colors[vertex_id])
                 for vertex_id in uncolored
             )
 
-            # Seleccionar los vértices con máxima saturación.
             saturation_candidates = [
                 vertex_id
                 for vertex_id in vertices
@@ -229,7 +193,6 @@ class DSaturColoring:
                 )
             ]
 
-            # Resolver empates utilizando el mayor grado estático.
             max_degree = max(
                 degrees[vertex_id]
                 for vertex_id in saturation_candidates
@@ -241,40 +204,67 @@ class DSaturColoring:
                 if degrees[vertex_id] == max_degree
             ]
 
-            # Si persiste el empate, respetar el orden original.
             selected = min(
                 degree_candidates,
                 key=lambda vertex_id: order_index[vertex_id],
             )
 
-            # Registrar los colores de los vecinos ya coloreados.
             selected_neighbor_colors = sorted(
                 neighbor_colors[selected]
             )
 
-            # Buscar el menor color positivo disponible.
             assigned_color = 1
 
             while assigned_color in neighbor_colors[selected]:
                 assigned_color += 1
 
-            # Determinar la razón de selección del vértice.
+            selection_criteria = [
+                f"Grado de saturación máximo: {max_saturation}.",
+                (
+                    "Vértices candidatos: "
+                    f"{', '.join(saturation_candidates)}."
+                ),
+            ]
+
             if len(saturation_candidates) == 1:
-                selection_reason = (
-                    "mayor grado de saturación"
-                )
-            elif len(degree_candidates) == 1:
-                selection_reason = (
-                    "desempate por mayor grado estático"
+                selection_criteria.append(
+                    "El vértice fue seleccionado por tener "
+                    "el mayor grado de saturación."
                 )
             else:
-                selection_reason = (
-                    "desempate por grado estático y orden original"
+                selection_criteria.append(
+                    "Se aplicó el desempate mediante el mayor "
+                    f"grado estático: deg_G={max_degree}."
                 )
+
+                selection_criteria.append(
+                    "Candidatos después del desempate: "
+                    f"{', '.join(degree_candidates)}."
+                )
+
+                if len(degree_candidates) == 1:
+                    selection_criteria.append(
+                        "El empate se resolvió por el mayor "
+                        "grado estático."
+                    )
+                else:
+                    selection_criteria.append(
+                        "Persistió el empate; se seleccionó el "
+                        "primer vértice según el orden original."
+                    )
+
+            selection_criteria.append(
+                "Colores utilizados por los vecinos ya coloreados: "
+                f"{selected_neighbor_colors}."
+            )
+
+            selection_criteria.append(
+                f"Se asignó el color {assigned_color}, que es el "
+                "menor entero positivo disponible."
+            )
 
             step_counter += 1
 
-            # Asignar el color al vértice seleccionado.
             assignment[selected] = assigned_color
 
             color_classes.setdefault(
@@ -283,39 +273,27 @@ class DSaturColoring:
 
             selection_order.append(selected)
 
-            # Registrar el paso de ejecución.
             steps.append(
                 ColoringStep(
                     step_number=step_counter,
                     vertex_id=selected,
                     assigned_color=assigned_color,
                     vertex_degree=degrees[selected],
-                    saturation_degree=len(
-                        selected_neighbor_colors
-                    ),
+                    saturation_degree=len(selected_neighbor_colors),
                     neighbor_colors=selected_neighbor_colors,
-                    explanation=(
-                        f"Seleccionado por {selection_reason}; "
-                        f"d_sat={len(selected_neighbor_colors)}, "
-                        f"deg_G={degrees[selected]}. "
-                        f"Se asigna el menor color positivo disponible: "
-                        f"{assigned_color}."
-                    ),
+                    explanation=" ".join(selection_criteria),
+                    selection_criteria=selection_criteria,
                 )
             )
 
-            # Retirar el vértice del conjunto no coloreado.
             uncolored.remove(selected)
 
-            # Actualizar los conjuntos de colores de sus vecinos.
             for neighbor_id in graph.neighbors(selected):
-
                 if neighbor_id in uncolored:
                     neighbor_colors[neighbor_id].add(
                         assigned_color
                     )
 
-        # Ordenar la asignación según los vértices originales.
         ordered_assignment = {
             vertex_id: assignment[vertex_id]
             for vertex_id in vertices
