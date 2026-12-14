@@ -105,8 +105,7 @@ def get_canonical_example(shift_r: int = Query(0, description="Desplazamiento mo
     return execute_full_pipeline(courses, shift_r=shift_r)
 
 
-# Endpoint /api/espoch42 se habilita en el siguiente commit
-@app.get("/api/espoch42_preview")
+@app.get("/api/espoch42")
 def get_espoch_full_curriculum(shift_r: int = Query(0, description="Desplazamiento modular r en Z_k")) -> Dict[str, Any]:
     """Ejecuta el núcleo sobre la malla curricular de 42 asignaturas de Software ESPOCH."""
     if not DATASET_42_PATH.exists():
