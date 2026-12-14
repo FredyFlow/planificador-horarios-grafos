@@ -133,6 +133,21 @@ class WelshPowellColoring:
 
 
 class DSaturColoring:
+
+    @staticmethod
+    def _initialize_neighbor_colors(
+        graph: ConflictGraph,
+    ) -> Dict[str, set[int]]:
+        """
+        Inicializa un conjunto de colores vecinos para cada vértice.
+        Estos conjuntos se actualizarán durante la ejecución de DSatur.
+        """
+        return {
+            vertex_id: set()
+            for vertex_id in graph.vertices
+        }
+
+    
     """
     Esqueleto para el Algoritmo DSatur (Degree of Saturation - Brélaz, 1979).
     """
