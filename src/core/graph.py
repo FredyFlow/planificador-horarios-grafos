@@ -39,6 +39,12 @@ class ConflictGraph:
         """Tamaño del grafo: |E| = m."""
         return len(self._conflicts)
 
+    def get_course(self, vertex_id: str) -> CourseEvent:
+        """Obtiene el objeto CourseEvent asociado al vértice."""
+        if vertex_id not in self._vertices:
+            raise KeyError(f"El vértice '{vertex_id}' no pertenece a V.")
+        return self._vertices[vertex_id]
+
     def add_vertex(self, course: CourseEvent) -> None:
         """
         Inserta un vértice v en el conjunto V validando unicidad de clave.
@@ -135,6 +141,53 @@ class ConflictGraph:
         graph.build_conflicts_from_predicates()
         return graph
 
-    # TODO (Sprint 2 - Rol: Matemático / Giovanni Gavilanes):
-    # Implementar el método `find_maximum_clique()` mediante Bron-Kerbosch con pivoteo
-    # para calcular la cota inferior exacta omega(G) <= chi(G) (Proposición 3.3).
+    def find_maximum_clique(self) -> List[str]:
+        """Encuentra un clique máximo mediante Bron-Kerbosch con pivoteo."""
+        best_clique: List[str] = []
+        order_index = {vertex_id: index for index, vertex_id in enumerate(self._vertex_order)}
+
+        def bron_kerbosch(current: Set[str], candidates: Set[str], excluded: Set[str]) -> None:
+            nonlocal best_clique
+            if not candidates and not excluded:
+                if len(current) > len(best_clique):
+                    best_clique = sorted(current, key=lambda vertex_id: order_index[vertex_id])
+                return
+
+            pivot = max(
+                candidates.union(excluded),
+                key=lambda vertex_id: len(candidates.intersection(self._adj_list[vertex_id])),
+            )
+            remaining_candidates = sorted(
+                candidates - self._adj_list[pivot],
+                key=lambda vertex_id: order_index[vertex_id],
+            )
+
+            for vertex_id in remaining_candidates:
+                neighbors = self._adj_list[vertex_id]
+                bron_kerbosch(
+                    current.union({vertex_id}),
+                    candidates.intersection(neighbors),
+                    excluded.intersection(neighbors),
+                )
+                candidates.remove(vertex_id)
+                excluded.add(vertex_id)
+
+        bron_kerbosch(set(), set(self._vertex_order), set())
+        return best_clique
+
+    def to_dict(self) -> dict:
+        """Serializa el grafo y sus invariantes matemáticos."""
+        maximum_clique = self.find_maximum_clique()
+        return {
+            "num_vertices": self.num_vertices,
+            "num_edges": self.num_edges,
+            "max_degree": self.max_degree(),
+            "clique_number_lower_bound": len(maximum_clique),
+            "maximum_clique": maximum_clique,
+            "upper_bound_delta_plus_one": self.max_degree() + (1 if self.num_vertices > 0 else 0),
+            "vertices": [self._vertices[vertex_id].to_dict() for vertex_id in self._vertex_order],
+            "degrees": self.degree_sequence(),
+            "edges": [conflict.to_dict() for conflict in self.get_all_conflicts()],
+            "adjacency_matrix": self.adjacency_matrix(),
+            "vertex_order": self._vertex_order,
+        }
