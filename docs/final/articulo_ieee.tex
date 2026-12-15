@@ -1,0 +1,173 @@
+% =============================================================================
+% ARTÍCULO TÉCNICO EN PLANTILLA IEEE (CRITERIO A5 — SECCIÓN 9 DEL INFORME FINAL)
+% ESCUELA SUPERIOR POLITÉCNICA DE CHIMBORAZO (ESPOCH) - CARRERA DE SOFTWARE
+% MATEMÁTICA DISCRETA I (PAO 3) — GRUPO 3
+% =============================================================================
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noquoting]{babel}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{babel}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=blue!70!black}
+\emergencystretch=1.2em
+
+\newtheorem{proposicion}{Proposición}
+\newtheorem{definicion}{Definición}
+
+\title{Planificación Académica Libre de Conflictos mediante Coloración de Grafos, Grupos Abelianos Cíclicos $(\mathbb{Z}_k, +_k)$ y Firmas Modulares en $\mathbb{Z}_m$}
+
+\author{
+\IEEEauthorblockN{
+Fredy J. Cárdenas Peñafiel,
+Giovanni I. Gavilanes Gavilanes,
+Danixa J. Rodas Riofrío,\\
+Joseph I. Cuñas Guilcapi,
+William M. Tigasi Toaquiza y
+Geomayra A. Vilca Vilca
+}
+\IEEEauthorblockA{
+\textit{Facultad de Informática y Electrónica — Carrera de Software}\\
+\textit{Escuela Superior Politécnica de Chimborazo (ESPOCH)}, Riobamba, Ecuador\\
+Docente: Lcda. Miriam Ávila, Mg. \enspace|\enspace Grupo 3 — Matemática Discreta I (PAO 3)\\
+\{\texttt{fredy.cardenas}, \texttt{giovanni.gavilanes}, \texttt{danixa.rodas}, \texttt{darwin.cunias}, \texttt{willia.tigasi}, \texttt{geomayra.vilca}\}\texttt{@espoch.edu.ec}
+}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+La asignación de horarios universitarios y laboratorios compartidos sin colisiones de simultaneidad (\textit{University Course Timetabling Problem}, UCTP) constituye un problema clásico NP-difícil de optimización combinatoria. En este artículo se presenta el diseño formal, la implementación desde cero en Python 3 y la verificación empírica de un planificador académico para la Carrera de Software de la ESPOCH que articula cinco áreas de la Matemática Discreta: lógica de predicados y relaciones binarias para inducir el grafo simple de conflictos $G=(V,E)$; coloración propia de vértices mediante los algoritmos voraces de Welsh-Powell y DSatur junto con Bron-Kerbosch con pivoteo para certificar optimalidad frente al número de clique $\omega(G)$; la acción del grupo abeliano cíclico $(\mathbb{Z}_k, +_k)$ para rotar bloques horarios completos en tiempo $O(|V|)$ preservando invariante la ausencia de choques; y certificados polinomiales de integridad en $\mathbb{Z}_{10^9+7}$ basados en el Algoritmo de Euclides Extendido. Sobre la malla curricular real de 42 asignaturas y 156 conflictos (PAO 1--8), el núcleo alcanza el óptimo global demostrable $\chi(G) = \omega(G) = 6$ franjas en $2{,}24\text{ ms}$, mientras que en topologías bipartitas corona $S_4^0$ DSatur reduce en un $50\%$ las franjas frente a Welsh-Powell ($2$ contra $4$ colores), respaldado por un banco automatizado de 107 casos de prueba en 8 módulos con cobertura de sentencias del $98{,}2\%$ sobre el núcleo discreto.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Coloración de grafos, DSatur, Welsh-Powell, grupo abeliano cíclico, aritmética modular, planificación de horarios universitarios.
+\end{IEEEkeywords}
+
+\section{Introducción}
+En la administración académica de educación superior, programar un catálogo de cursos sobre un conjunto limitado de franjas temporales y laboratorios especializados exige garantizar que ningún par de actividades con recursos o participantes comunes coincida en el tiempo \cite{carter1996, burke2002}. En la Carrera de Software de la Facultad de Informática y Electrónica (ESPOCH), estructurada en ocho niveles PAO con aproximadamente 42 asignaturas semestrales, las validaciones manuales o mediante reglas condicionales dispersas suelen ocasionar cruces de horario docentes, solapamientos dentro de un mismo nivel PAO y colisiones de acceso a laboratorios de cómputo.
+
+La Teoría de Grafos ofrece una reducción exacta de las restricciones duras del UCTP hacia el problema de $k$-coloración propia de vértices \cite{karp1972, diestel2017, lewis2021}. A diferencia de aproximaciones que delegan el cálculo a librerías externas de caja negra, este trabajo presenta una arquitectura modular cuyo núcleo matemático discreto ha sido construido íntegramente desde cero, integrando además la estructura algebraica del grupo $(\mathbb{Z}_k, +_k)$ \cite{kolman1986} para permutar horarios válidos sin recomputación cuadrática, y teoría de números en $\mathbb{Z}_m$ \cite{rosen2019} para certificar la integridad de la matriz de adyacencia $A_G$ y de la agenda resultante.
+
+\section{Modelo Matemático Integrado}
+
+\subsection{Grafo Simple de Conflictos y Cotas Cromáticas}
+Sea $V = \{v_1, \dots, v_n\}$ el conjunto finito de asignaturas, donde cada $v \in V$ posee los atributos discretos $(id, doc, pao, aula, grp)$, asumiendo paralelo único por identificador $pao(v)$. El predicado lógico de incompatibilidad $P(u, v)$ sobre $V \times V$ se define como:
+\begin{align}
+P(u, v) \iff (u \neq v) \land \Big[ &(doc(u)=doc(v)) \lor (pao(u)=pao(v)) \nonumber\\
+&\lor (aula(u)=aula(v)) \lor (grp(u)\cap grp(v)\neq\emptyset) \Big]
+\end{align}
+
+\begin{proposicion}[Grafo Simple y Partición Independiente]
+La relación $R = \{(u, v) \in V^2 \mid P(u, v)\}$ es irreflexiva y simétrica, induciendo un grafo simple no dirigido $G = (V, E)$ sin lazos con matriz booleana simétrica $A_G = [a_{ij}]_{n \times n}$ ($a_{ii}=0$). Toda función sobreyectiva $c: V \to \{1, \dots, k\}$ satisface $\forall \{u,v\} \in E,\ c(u) \neq c(v)$ ($k$-coloración propia) si y solo si las clases $C_i = c^{-1}(\{i\})$ forman una partición de $V$ en conjuntos independientes.
+\end{proposicion}
+
+\textit{Esquema de prueba:} La cláusula $u \neq v$ anula la diagonal ($P(v,v)=\text{F}$), mientras la simetría de $=$ y la conmutatividad de $\cap$ implican $P(u,v) \iff P(v,u)$. Si existieran $u, v \in C_i$ con $\{u,v\} \in E$, se tendría $c(u)=i=c(v)$, contradiciendo que $c$ es propia; el recíproco es inmediato por disjunción de clases. $\blacksquare$
+
+Dado un nivel curricular $s$, todo par de cursos distintos en $V_{\text{pao}}(s) = \{v \in V \mid pao(v) = s\}$ satisface $P(u, v)$, induciendo un clique $K_{|V_{\text{pao}}(s)|}$. Por el Principio del Palomar y por inducción matemática sobre $|V|$ \cite{welsh1967, diestel2017}, el número cromático $\chi(G)$ queda acotado por:
+\begin{equation}
+\max_{s} |V_{\text{pao}}(s)| \le \omega(G) \le \chi(G) \le k \le \Delta(G) + 1
+\end{equation}
+donde $\omega(G)$ es el número de clique máximo y $\Delta(G) = \max_{v \in V} \deg_G(v)$. Si un algoritmo obtiene $k = \omega(G)$, queda certificado que $\chi(G) = k$ es óptimo global.
+
+\subsection{Acción del Grupo \texorpdfstring{$(\mathbb{Z}_k, +_k)$}{(Zk, +k)} y Firma Modular en \texorpdfstring{$\mathbb{Z}_m$}{Zm}}
+Sea $\mathbb{Z}_k = \{0, 1, \dots, k-1\}$ con la suma modular $a +_k b = (a+b) \bmod k$, la cual constituye un grupo abeliano finito con neutro $0$ e inverso $(-a)_k = (k-a) \bmod k$ \cite{lipschutz2009}.
+
+\begin{proposicion}[Invariancia Cromática en $(\mathbb{Z}_k, +_k)$]
+Para cada $r \in \mathbb{Z}_k$, el operador $\tau_r: \{1,\dots,k\} \to \{1,\dots,k\}$ dado por $\tau_r(x) = ((x-1) +_k r) + 1$ cumple $\tau_a \circ \tau_b = \tau_{a +_k b}$, es biyectivo con inversa $\tau_{(-r)_k}$, y transforma toda $k$-coloración propia $c$ en otra $k$-coloración propia $c_r = \tau_r \circ c$ en tiempo $\Theta(|V|)$.
+\end{proposicion}
+
+\textit{Demostración:} Con la biyección $\varphi(x)=x-1$, se tiene $\tau_r = \varphi^{-1} \circ (+_k r) \circ \varphi$, heredando asociatividad e inversos de $(\mathbb{Z}_k, +_k)$. Para toda $\{u,v\} \in E$, como $c(u) \neq c(v)$ y $\tau_r$ es inyectiva, se sigue $\tau_r(c(u)) \neq \tau_r(c(v))$. $\blacksquare$
+
+Adicionalmente, fijados $b = 131$ y el primo $m = 10^9 + 7$, el Algoritmo de Euclides Extendido verifica $\gcd(b, m) = 1$, obtiene el único inverso $b^{-1} \equiv 809\,160\,312 \pmod m$ y evalúa el hash polinomial $H_{b,m}(S) = \sum_{i=0}^{L-1} (s_i + 1)b^i \bmod m$ sobre la triangular superior de $A_G$ y el vector de franjas asignadas.
+
+\section{Diseño Algorítmico e Implementación}
+El software se organizó en capas desacopladas en Python 3 (\url{https://github.com/FredyFlow/planificador-horarios-grafos}):
+\begin{itemize}
+    \item \textbf{\texttt{ConflictGraph} (\texttt{graph.py}):} Representa $G=(V,E)$ con diccionarios de conjuntos hash ($O(1)$ por consulta de adyacencia), genera $A_G$ y ejecuta \textbf{Bron-Kerbosch con pivoteo} para determinar $\omega(G)$.
+    \item \textbf{\texttt{WelshPowellColoring} y \texttt{DSaturColoring} (\texttt{coloring.py}):} Welsh-Powell ordena $V$ decrecientemente según $\deg_G(v)$ y completa clases independientes $C_j$. DSatur mantiene dinámicamente el mapa de colores vecinos \texttt{neighbor\_colors} ($S_{\text{vec}}[v] = \{c(u) \mid u \in N_G(v) \setminus U\}$, donde $U$ son los vértices no coloreados), filtrando iterativamente los candidatos que maximizan $d_{\text{sat}}(v) = |S_{\text{vec}}[v]|$, desempatando por $\deg_G(v)$ y orden determinista, y registrando los criterios aplicados en \texttt{selection\_criteria} \cite{brelaz1979}. Ambos algoritmos presentan complejidad temporal $O(|V|^2)$ y espacial $O(|V| + |E|)$ \cite{cormen2022}.
+    \item \textbf{\texttt{CyclicSlotGroupZk} y primitivas modulares (\texttt{algebra\_modular.py}):} Implementan desde cero $(\mathbb{Z}_k, +_k)$, Euclides extendido, exponenciación binaria rápida $O(\log e)$ y el certificado $H_{b,m}$ optimizado con potencia rodante $O(1)$ por celda.
+    \item \textbf{Capa Web (\texttt{app.py}, \texttt{index.html}):} API REST en FastAPI y visor vectorial SVG en tiempo real.
+\end{itemize}
+
+\section{Verificación y Resultados Experimentales}
+Se construyó una suite de 107 casos de prueba automatizados distribuidos en 8 módulos ejecutables con un solo comando (\texttt{pytest}), alcanzando una cobertura de sentencias del $98{,}2\%$ ($387/394$ sentencias) sobre \texttt{src/core} ($100\%$ en \texttt{coloring.py} y \texttt{algebra\_modular.py}, $96{,}9\%$ en \texttt{graph.py} y $93{,}8\%$ en \texttt{verifier.py}). La suite contrasta el ejemplo manual de 6 asignaturas ($|E|=8, \Delta=4, \omega=\chi=3$), comprueba cada proposición demostrada, valida los endpoints HTTP de FastAPI y ejercita casos límite ($V=\emptyset$, $E=\emptyset$, $K_5$, $C_5$, exponente cero $b^0 \equiv 1$ y rechazo de módulos no coprimos como $\gcd(6,9)=3 \neq 1$).
+
+En la Tabla~\ref{tab:ieee_bench} y la Figura~\ref{fig:ieee_plot} se resumen los resultados medidos sobre siete instancias académicas y sintéticas.
+
+\begin{table}[htbp]
+\centering
+\caption{Desempeño Experimental: Welsh-Powell (WP) vs. DSatur (DS)}
+\label{tab:ieee_bench}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Instancia} & $|V|$ & $|E|$ & $\Delta$ & $\omega$ & $k_{\text{WP}}$ & $k_{\text{DS}}$ & \textbf{DS (ms)} \\
+\midrule
+ESPOCH Fase I & 6 & 8 & 4 & 3 & \textbf{3} & \textbf{3} & 0,261 \\
+Corona $S_4^0$ & 8 & 12 & 3 & 2 & 4 & \textbf{2} & 0,288 \\
+Clique $K_{15}$ & 15 & 105 & 14 & 15 & \textbf{15} & \textbf{15} & 0,840 \\
+ESPOCH (PAO 1--4) & 21 & 62 & 7 & 6 & \textbf{6} & \textbf{6} & 0,912 \\
+ESPOCH (PAO 1--8) & 42 & 156 & 10 & 6 & \textbf{6} & \textbf{6} & 2,238 \\
+Sintético FIE & 120 & 1078 & 19 & -- & 15 & 15 & 11,456 \\
+Multi-Carrera & 200 & 3192 & 33 & -- & 25 & 25 & 28,565 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.78]
+    \draw[->, thick] (0,0) -- (6.3,0) node[right, font=\scriptsize] {$|V|$};
+    \draw[->, thick] (0,0) -- (0,3.9) node[above, font=\scriptsize] {Tiempo (ms)};
+    \foreach \y/\lbl in {1/8, 2/16, 3/24} {
+        \draw[gray!30] (0,\y) -- (6.0,\y);
+        \node[left, font=\scriptsize] at (0,\y) {\lbl};
+    }
+    \foreach \x/\lbl in {0.18/6, 1.26/42, 3.6/120, 6.0/200} {
+        \draw (\x,0) -- (\x,-0.1) node[below, font=\scriptsize] {\lbl};
+    }
+    \draw[blue!75!black, very thick] (0.18,0.04) -- (0.63,0.09) -- (1.26,0.18) -- (3.6,0.74) -- (6.0,1.82);
+    \foreach \px/\py in {0.18/0.04, 0.63/0.09, 1.26/0.18, 3.6/0.74, 6.0/1.82} \fill[blue!75!black] (\px,\py) circle (2pt);
+    \draw[red!80!black, very thick] (0.18,0.03) -- (0.63,0.11) -- (1.26,0.28) -- (3.6,1.43) -- (6.0,3.57);
+    \foreach \px/\py in {0.18/0.03, 0.63/0.11, 1.26/0.28, 3.6/1.43, 6.0/3.57} \fill[red!80!black] (\px,\py) circle (2pt);
+    \node[blue!75!black, font=\scriptsize\bfseries] at (4.9,1.1) {Welsh-Powell};
+    \node[red!80!black, font=\scriptsize\bfseries] at (4.3,2.95) {DSatur};
+\end{tikzpicture}
+\caption{Escalabilidad cuadrática $O(|V|^2)$ medida entre $|V|=6$ y $|V|=200$ cursos.}
+\label{fig:ieee_plot}
+\end{figure}
+
+En la malla completa de 42 cursos de la Carrera de Software ($|E|=156, \Delta=10$), la cota de grado permitía hasta $11$ franjas, pero ambos algoritmos convergieron en \textbf{$k = 6$ franjas} ($0$ colisiones), igualando la cota inferior $\omega(G)=6$ de los niveles PAO 3 y PAO 5 en apenas $2{,}24\text{ ms}$ y $58{,}65\text{ KiB}$ de memoria. En cambio, en el grafo corona bipartito $S_4^0$, Welsh-Powell requirió $4$ franjas mientras DSatur alcanzó el óptimo exacto $\chi(S_4^0)=2$.
+
+\section{Conclusiones}
+La formalización del problema de horarios universitarios mediante grafos simples de conflictos, enriquecida con la acción del grupo abeliano $(\mathbb{Z}_k, +_k)$ y firmas polinomiales en $\mathbb{Z}_m$, demuestra que el rigor matemático discreto se traduce directamente en software auditable, eficiente y libre de errores de simultaneidad. Como trabajo futuro se proyecta incorporar coloración de listas (\textit{list coloring}) para ventanas horarias docentes y acoplamiento bipartito de Hopcroft-Karp para asignación por aforo físico de aulas.
+
+\begin{thebibliography}{10}
+\bibitem{carter1996} M. W. Carter, G. Laporte y S. Y. Lee, ``Examination timetabling: Algorithmic strategies and applications,'' \textit{J. Oper. Res. Soc.}, vol. 47, no. 3, pp. 373--383, 1996.
+\bibitem{burke2002} E. K. Burke y S. Petrovic, ``Recent research directions in automated timetabling,'' \textit{Eur. J. Oper. Res.}, vol. 140, no. 2, pp. 266--280, 2002.
+\bibitem{karp1972} R. M. Karp, ``Reducibility among combinatorial problems,'' en \textit{Complexity of Computer Computations}, Plenum Press, 1972, pp. 85--103.
+\bibitem{diestel2017} R. Diestel, \textit{Graph Theory}, 5th ed. Springer, 2017.
+\bibitem{lewis2021} R. Lewis, \textit{A Guide to Graph Colouring: Algorithms and Applications}, 2nd ed. Springer, 2021.
+\bibitem{kolman1986} B. Kolman, R. C. Busby y S. Ross, \textit{Estructuras de matemáticas discretas para la computación}. Prentice-Hall, 1986.
+\bibitem{rosen2019} K. H. Rosen, \textit{Discrete Mathematics and Its Applications}, 8th ed. McGraw-Hill, 2019.
+\bibitem{welsh1967} D. J. A. Welsh y M. B. Powell, ``An upper bound for the chromatic number of a graph and its application to timetabling problems,'' \textit{Comput. J.}, vol. 10, no. 1, pp. 85--86, 1967.
+\bibitem{lipschutz2009} S. Lipschutz y M. Lipson, \textit{Matemáticas discretas}, 3.ª ed. McGraw-Hill, 2009.
+\bibitem{brelaz1979} D. Brélaz, ``New methods to color the vertices of a graph,'' \textit{Commun. ACM}, vol. 22, no. 4, pp. 251--256, 1979.
+\bibitem{cormen2022} T. H. Cormen, C. E. Leiserson, R. L. Rivest y C. Stein, \textit{Introduction to Algorithms}, 4th ed. MIT Press, 2022.
+\end{thebibliography}
+
+\end{document}
