@@ -47,7 +47,7 @@ planificador-horarios-grafos/
 │   └── final/                                    # Entregables Fase II (cierre documental)
 │       ├── informe_final.tex                     # Fuente LaTeX del Informe Técnico Final (20-30 págs. cuerpo)
 │       ├── articulo_ieee.tex                     # Fuente LaTeX del Artículo Técnico en plantilla IEEEtran
-│       ├── MD1_G03_LINEA01_INFORMEFINAL.pdf      # Informe Técnico Final oficial compilado en PDF
+│       ├── MD1_G03_LINEA06_INFORMEFINAL.pdf      # Informe Técnico Final oficial compilado en PDF
 │       ├── logo_espoch.png                       # Escudo institucional ESPOCH
 │       └── logo_fie.png                          # Logotipo Facultad de Informática y Electrónica (FIE)
 ├── scripts/
