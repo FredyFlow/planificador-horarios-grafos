@@ -4,7 +4,7 @@
 % ASIGNATURA: MATEMÁTICA DISCRETA I (PAO 3)
 % DOCENTE: LCDA. MIRIAM ÁVILA, MG.
 % ENTREGABLE FASE II: INFORME TÉCNICO FINAL — PROYECTO INTEGRADOR (GRUPO 3)
-% ARCHIVO DE ENTREGA: MD1_G03_LINEA01_INFORMEFINAL.pdf
+% ARCHIVO DE ENTREGA: MD1_G03_LINEA06_INFORMEFINAL.pdf
 % =============================================================================
 \documentclass[11pt,a4paper]{article}
 
@@ -1408,17 +1408,18 @@ Escala oficial del instructivo: \textbf{1} (nunca) a \textbf{4} (siempre) en cad
 \hline
 \rowcolor{tableheader}
 \textbf{Criterio de Coevaluación} & \textbf{I1} & \textbf{I2} & \textbf{I3} & \textbf{I4} & \textbf{I5} & \textbf{I6} \\ \hline
-1. Asistió y participó en las reuniones del grupo & 4 & 4 & 4 & 4 & 4 & 4 \\ \hline
-2. Cumplió las tareas asignadas en el plazo acordado & 4 & 4 & 4 & 4 & 4 & 4 \\ \hline
+1. Asistió y participó en las reuniones del grupo & 3 & 3 & 3 & 2 & 3 & 2 \\ \hline
+2. Cumplió las tareas asignadas en el plazo acordado & 4 & 4 & 4 & 3 & 4 & 4 \\ \hline
 3. Aportó al desarrollo matemático y a la simulación & 4 & 4 & 4 & 4 & 4 & 4 \\ \hline
-4. Contribuyó a la redacción y a la revisión del documento & 4 & 4 & 4 & 4 & 4 & 4 \\ \hline
-5. Puede explicar y defender el trabajo completo & 4 & 4 & 4 & 4 & 4 & 4 \\ \hline
+4. Contribuyó a la redacción y a la revisión del documento & 4 & 4 & 3 & 3 & 4 & 3 \\ \hline
+5. Puede explicar y defender el trabajo completo & 3 & 3 & 3 & 3 & 3 & 3 \\ \hline
 \rowcolor{tableheader}
-\textbf{Total (sobre 20)} & \textbf{20} & \textbf{20} & \textbf{20} & \textbf{20} & \textbf{20} & \textbf{20} \\ \hline
+\textbf{Total (sobre 20)} & \textbf{18} & \textbf{18} & \textbf{17} & \textbf{15} & \textbf{18} & \textbf{16} \\ \hline
 \end{tabularx}
 \end{table}
 
 \vspace{0.15cm}
+\noindent\begin{minipage}{\textwidth}
 \scriptsize
 \noindent\textbf{Conformidad y firmas de coevaluación de los integrantes del Grupo 3:}\\[0.55cm]
 \noindent\begin{tabularx}{\textwidth}{YY}
@@ -1429,10 +1430,11 @@ Escala oficial del instructivo: \textbf{1} (nunca) a \textbf{4} (siempre) en cad
 \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ & \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \\
 \textbf{William Mauricio Tigasi Toaquiza} & \textbf{Geomayra Alexandra Vilca Vilca} \\
 \end{tabularx}
+\end{minipage}
 \end{singlespace}
 
 % --- ANEXO B: DECLARACIÓN DE USO DE HERRAMIENTAS DE IA ---
-\newpage
+\vspace{0.6cm}
 \subsection*{Anexo B. Declaración de Uso de Herramientas de Inteligencia Artificial}
 \addcontentsline{toc}{subsection}{Anexo B. Declaración de Uso de Herramientas de IA}
 
@@ -1446,30 +1448,34 @@ En estricto apego al Capítulo 11 (Tabla 7: Usos admitidos de asistentes de IA) 
 \scriptsize
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.26}
-\begin{tabularx}{\textwidth}{|L{2.6cm}|L{3.2cm}|Y|Y|}
+\begin{tabularx}{\textwidth}{|L{2.5cm}|L{3.1cm}|Y|Y|}
 \hline
 \rowcolor{tableheader}
 \textbf{Herramienta} & \textbf{Sección o archivo donde se usó} & \textbf{Propósito (Dentro de Tabla 7 admitida)} & \textbf{Cómo se verificó el resultado por el grupo} \\ \hline
-Antigravity (Gemini) / ChatGPT & Maquetación en \LaTeX{} (\texttt{informe\_final.tex}, \texttt{articulo\_ieee.tex}) y flujo Git & Mejorar la redacción, ordenar la estructura en \LaTeX{}/TikZ, sugerir fuentes bibliográficas y explicar dudas de flujo de ramas/PRs en GitHub. & Comprobación de existencia real y DOI de las 20 fuentes bibliográficas; trazado manual de las proposiciones P1--P4 y ejecución real de los 107 casos de prueba automatizados (\texttt{pytest}). \\ \hline
-Claude (Anthropic) & Auditoría previa de Fase I y verificación de consistencia de notación & Revisión crítica de consistencia de notación matemática ($d_{\text{sat}}(v)$) y contraste contra los criterios de la rúbrica. & Verificación matemática por el Modelador Formal y el QA Engineer del equipo sobre las matrices y trazas del código en Python 3. \\ \hline
+Antigravity (Gemini) & Maquetación en \LaTeX{} (\texttt{informe\_final.tex}, \texttt{articulo\_ieee.tex}) y Sección 8 & Mejorar la redacción técnica, estructurar tablas y diagramas TikZ en \LaTeX{} y sugerir referencias académicas complementarias. & Comprobación manual de existencia real y DOI de las 20 fuentes bibliográficas; contraste de todas las fórmulas y cifras contra los resultados del código y CSV. \\ \hline
+Antigravity (Gemini) & Flujo colaborativo Git/GitHub (\texttt{CONTRIBUTING.md}, ramas \texttt{feature/*} y PRs) & Apoyo para organizar equitativamente la distribución de tareas y commits por rol entre los 6 integrantes y explicar el flujo de ramas y Pull Requests. & Revisión por el Líder del equipo y verificación pública en GitHub de que cada integrante ejecutó sus propios commits y Pull Requests en su rama asignada. \\ \hline
+Claude (Anthropic) & Auditoría previa de Fase I y revisión de consistencia de notación & Revisión crítica de consistencia de notación matemática ($d_{\text{sat}}(v) = |\{c(u) \mid u \in N_G(v) \setminus U\}|$) y contraste preliminar con la rúbrica. & Verificación matemática por el Modelador Formal y el QA Engineer sobre las demostraciones P1--P4 y las trazas del código en Python 3. \\ \hline
+GitHub Copilot & Asistencia puntual en revisión de Pull Request en GitHub (1 commit) & Depuración menor y verificación de ajustes de integración durante la revisión de Pull Request en el repositorio remoto. & Ejecución completa de la suite automatizada de 107 casos de prueba (\texttt{pytest}) y validación del workflow de GitHub Actions con cobertura del $98{,}2\%$. \\ \hline
 \end{tabularx}
 \end{table}
 
-\vspace{0.3cm}
+\vspace{0.25cm}
+\noindent\begin{minipage}{\textwidth}
 \footnotesize
-\noindent Declaramos que la información anterior es verídica y que todos los integrantes comprendemos y podemos explicar el contenido entregado, incluidos los desarrollos matemáticos y el código.\\[0.75cm]
+\noindent Declaramos que la información anterior es verídica y que todos los integrantes comprendemos y podemos explicar el contenido entregado, incluidos los desarrollos matemáticos y el código.\\[0.65cm]
 
 \noindent\begin{tabularx}{\textwidth}{YY}
 \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ & \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \\
 \textbf{Fredy Jamphier Cárdenas Peñafiel} & \textbf{Giovanni Isarel Gavilanes Gavilanes} \\
-\textit{Líder / Product Owner} & \textit{Matemático / Modelador Formal} \\[0.6cm]
+\textit{Líder / Product Owner} & \textit{Matemático / Modelador Formal} \\[0.55cm]
 \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ & \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \\
 \textbf{Danixa Juleydi Rodas Riofrío} & \textbf{Joseph Isaías Cuñas Guilcapi} \\
-\textit{QA Engineer / Verificador} & \textit{Desarrollador de Algoritmos} \\[0.6cm]
+\textit{QA Engineer / Verificador} & \textit{Desarrollador de Algoritmos} \\[0.55cm]
 \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ & \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \\
 \textbf{William Mauricio Tigasi Toaquiza} & \textbf{Geomayra Alexandra Vilca Vilca} \\
 \textit{Documentador / DevOps} & \textit{Desarrollador Full Stack / UI} \\
 \end{tabularx}
+\end{minipage}
 \end{singlespace}
 
 % --- ANEXO D: MANUAL BREVE DE INSTALACIÓN, USO Y EVIDENCIA DEL REPOSITORIO ---
@@ -1482,7 +1488,45 @@ Claude (Anthropic) & Auditoría previa de Fase I y verificación de consistencia
     \item \textbf{Requisitos:} Python 3.10 o superior y navegador web moderno (Chrome, Edge o Firefox).
     \item \textbf{Instalación rápida:} Clonar \url{https://github.com/FredyFlow/planificador-horarios-grafos}, ejecutar \texttt{pip install -r requirements.txt}.
     \item \textbf{Uso de la Interfaz Web:} Iniciar con \texttt{uvicorn src.api.app:app --port 8000} y abrir \url{http://127.0.0.1:8000}. Usar los botones superiores para: (a) alternar entre \textit{DSatur} y \textit{Welsh-Powell}; (b) cargar el \textit{Ejemplo Fase I (6 Cursos)} o la \textit{Malla ESPOCH (42 Cursos)}; (c) pulsar \textit{Rotar Franjas en $\mathbb{Z}_k$ (+1 mod k)} para observar la permutación libre de conflictos en tiempo real; o (d) subir cualquier archivo \texttt{.csv} o \texttt{.json} propio.
-    \item \textbf{Verificación del Historial Distribuido de Commits:} El historial completo de los $\ge 20$ commits distribuidos entre los 6 integrantes y sus respectivos Pull Requests desde ramas \texttt{feature/*} es públicamente auditable en \url{https://github.com/FredyFlow/planificador-horarios-grafos/commits/main} y \url{https://github.com/FredyFlow/planificador-horarios-grafos/pulls?q=is%3Apr}. *(Al compilar el PDF definitivo tras cerrar el PR \#6, adjuntar aquí la captura de pantalla de la pestaña Insights $\to$ Contributors de GitHub).*
+    \item \textbf{Verificación del Historial Distribuido de Commits y Pull Requests:} El historial completo de los $>60$ commits distribuidos entre los 6 integrantes del Grupo 3 y sus 7 Pull Requests integrados desde ramas \texttt{feature/*} es públicamente auditable en \url{https://github.com/FredyFlow/planificador-horarios-grafos/graphs/contributors} y \url{https://github.com/FredyFlow/planificador-horarios-grafos/pulls?q=is%3Apr+is%3Aclosed}. En la Tabla~\ref{tab:github_users} se detalla la correspondencia entre cada cuenta de GitHub y el integrante del equipo, seguida por las capturas oficiales del repositorio (Figuras~\ref{fig:evidencia_contributors} y~\ref{fig:evidencia_prs}).
 \end{enumerate}
+
+\begin{singlespace}
+\begin{table}[H]
+\centering
+\caption{Correspondencia entre usuarios de GitHub, integrantes del Grupo 3, commits en \texttt{main} y Pull Requests}
+\label{tab:github_users}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{|L{3.9cm}|Y|L{3.7cm}|c|c|}
+\hline
+\rowcolor{tableheader}
+\textbf{Usuario en GitHub} & \textbf{Integrante del Grupo 3} & \textbf{Rol Asignado} & \textbf{Commits} & \textbf{PR(s)} \\ \hline
+\texttt{mandeadnose} & Giovanni Isarel Gavilanes Gavilanes & Matemático / Modelador Formal & 19 & PR \#2 \\ \hline
+\texttt{FredyFlow} & Fredy Jamphier Cárdenas Peñafiel & Líder / Product Owner & 13 & PR \#1, \#6 \\ \hline
+\texttt{ellelmbappe-tech} & Joseph Isaías Cuñas Guilcapi & Desarrollador de Algoritmos & 12 & PR \#4 \\ \hline
+\texttt{danixarodas9072004-design} & Danixa Juleydi Rodas Riofrío & QA Engineer / Verificador & 6 & PR \#5 \\ \hline
+\texttt{williamtigasi22-cyber} & William Mauricio Tigasi Toaquiza & Documentador / DevOps & 6 & PR \#7 \\ \hline
+\texttt{alexandravilca74} & Geomayra Alexandra Vilca Vilca & Desarrollador Full Stack / UI & 4 & PR \#3 \\ \hline
+\end{tabularx}
+\vspace{2pt}
+{\scriptsize \textit{Nota:} El registro adicional de 1 commit automatizado de \texttt{Copilot} visible en \textit{Contributors} se encuentra declarado y auditado en el Anexo B (Tabla~\ref{tab:anexo_b}).}
+\end{table}
+\end{singlespace}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{evidencia_contributors.png}
+\caption{Evidencia de historial distribuido de commits de los 6 integrantes en \textit{GitHub Insights $\to$ Contributors}.}
+\label{fig:evidencia_contributors}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{evidencia_pull_requests.jpg}
+\caption{Evidencia de integración mediante ramas por funcionalidad y 7 Pull Requests verificados por GitHub Actions (\texttt{is:pr state:closed}).}
+\label{fig:evidencia_prs}
+\end{figure}
 
 \end{document}
